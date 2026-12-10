@@ -40,7 +40,7 @@ export function useWorkspaceHubData() {
   });
 
   const createIssueMutation = useMutation({
-    mutationFn: ({
+    mutationFn: async ({
       projectRef,
       title,
       dueDate,
@@ -50,12 +50,26 @@ export function useWorkspaceHubData() {
       title: string;
       dueDate?: string | null;
       assigneeUserId?: string | null;
-    }) =>
-      createIssue(projectRef, {
+    }) => {
+      let cols = columnsByProjectRef.get(projectRef);
+      if (!cols || cols.length === 0) {
+        const detail = await getProject(projectRef);
+        cols = detail.columns;
+      }
+      const defaultCol =
+        cols.find((c) => c.stateType === 'unstarted') ??
+        cols.find((c) => c.stateType === 'backlog') ??
+        cols[0];
+      if (!defaultCol) {
+        throw new Error('Project has no columns');
+      }
+      return createIssue(projectRef, {
         title,
+        columnId: defaultCol.id,
         dueDate: dueDate || null,
         assigneeUserId: assigneeUserId || null,
-      }),
+      });
+    },
     onSuccess: (_created, { projectRef }) => {
       void qc.invalidateQueries({ queryKey: WORKSPACE_ISSUES_KEY });
       void qc.invalidateQueries({ queryKey: ['board-issues', projectRef] });
