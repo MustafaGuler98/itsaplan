@@ -5,6 +5,7 @@ import {
   BookOpenText,
   Inbox,
   LayoutDashboard,
+  LayoutGrid,
   RefreshCw,
   SquareKanban,
   StickyNote,
@@ -137,6 +138,13 @@ export default function SidebarWorkNav({
     <SidebarGroup>
       <SidebarGroupContent>
         <SidebarMenu>
+          <SidebarNavItem
+            href="/workspace"
+            icon={LayoutGrid}
+            label={t('workspaceDashboard')}
+            active={pathname === '/workspace'}
+            disabled={false}
+          />
           <SidebarNavItem
             href={projectKey ? inboxPath(projectKey) : '#'}
             icon={Inbox}

@@ -1,0 +1,72 @@
+name: Build Org Web Image
+
+on:
+  push:
+    branches:
+      - custom/org
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: build-org-web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, Lint & Unit Tests
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck web
+        run: bun --filter=web run typecheck
+
+      - name: Lint web
+        run: bun --filter=web run lint
+
+      - name: Run workspace-hub unit tests
+        run: cd apps/web && bun test src/features/workspace-hub
+
+  build-and-push:
+    name: Build & Push ghcr.io/mustafaguler98/itsaplan-web
+    needs: verify
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push web image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/web/Dockerfile
+          push: true
+          tags: |
+            ghcr.io/mustafaguler98/itsaplan-web:1.15.0-org.1
+            ghcr.io/mustafaguler98/itsaplan-web:latest-org
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
