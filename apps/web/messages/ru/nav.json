@@ -79,5 +79,6 @@
     "teamEmptyReadOnlyHint": "Создавать проекты могут только владельцы и менеджеры команды.",
     "createProject": "Создать проект",
     "hiddenTag": "Скрыт"
-  }
+  },
+  "workspaceDashboard": "Dashboard"
 }

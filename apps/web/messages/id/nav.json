@@ -79,5 +79,6 @@
     "teamEmptyReadOnlyHint": "Hanya pemilik dan manajer tim yang dapat membuat proyek.",
     "createProject": "Buat proyek",
     "hiddenTag": "Disembunyikan"
-  }
+  },
+  "workspaceDashboard": "Dashboard"
 }

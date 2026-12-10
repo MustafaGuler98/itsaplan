@@ -79,5 +79,6 @@
     "teamEmptyReadOnlyHint": "فقط مالکان و مدیران تیم می‌توانند پروژه بسازند.",
     "createProject": "ساخت پروژه",
     "hiddenTag": "مخفی"
-  }
+  },
+  "workspaceDashboard": "Dashboard"
 }

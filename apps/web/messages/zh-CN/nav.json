@@ -79,5 +79,6 @@
     "teamEmptyReadOnlyHint": "只有团队的所有者和管理者可以新建项目。",
     "createProject": "新建项目",
     "hiddenTag": "已隐藏"
-  }
+  },
+  "workspaceDashboard": "Dashboard"
 }

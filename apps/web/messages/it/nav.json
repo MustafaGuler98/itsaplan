@@ -79,5 +79,6 @@
     "teamEmptyReadOnlyHint": "Solo i proprietari e i manager della squadra possono creare progetti.",
     "createProject": "Crea progetto",
     "hiddenTag": "Nascosto"
-  }
+  },
+  "workspaceDashboard": "Dashboard"
 }
